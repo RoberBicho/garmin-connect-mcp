@@ -1,0 +1,53 @@
+name: Garmin Calories Sync
+
+on:
+  schedule:
+    - cron: '0 22 * * *'   # 23:00 hora española (UTC+1 invierno)
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Fecha a sincronizar (YYYY-MM-DD). Vacío = hoy.'
+        required: false
+        default: ''
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Restore Garmin OAuth1 token
+        run: |
+          mkdir -p ~/.garmin-mcp
+          echo '${{ secrets.GARMIN_OAUTH1_TOKEN }}' > ~/.garmin-mcp/oauth1_token.json
+          chmod 600 ~/.garmin-mcp/oauth1_token.json
+
+      - name: Cache Garmin OAuth2 token
+        uses: actions/cache@v4
+        with:
+          path: ~/.garmin-mcp/oauth2_token.json
+          key: garmin-oauth2-${{ github.run_id }}
+          restore-keys: garmin-oauth2-
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Run calories sync
+        env:
+          GARMIN_EMAIL: ${{ secrets.GARMIN_EMAIL }}
+          GARMIN_PASSWORD: ${{ secrets.GARMIN_PASSWORD }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SYNC_DATE: ${{ github.event.inputs.date }}
+        run: node build/sync-calories.js
