@@ -2,7 +2,8 @@ name: Garmin Calories Sync
 
 on:
   schedule:
-    - cron: '0 22 * * *'   # 23:00 hora española (UTC+1 invierno)
+    - cron: '0 22 * * *'   # 23:00 hora española (UTC+1 invierno) — dato del día en curso
+    - cron: '0 6 * * *'    # 08:00 hora española (UTC+2 verano) — cierre del día anterior
   workflow_dispatch:
     inputs:
       date:
@@ -43,11 +44,20 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Determine sync date
+        id: syncdate
+        run: |
+          if [ "${{ github.event.schedule }}" = "0 6 * * *" ]; then
+            echo "value=$(date -u -d 'yesterday' +%F)" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=${{ github.event.inputs.date }}" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Run calories sync
         env:
           GARMIN_EMAIL: ${{ secrets.GARMIN_EMAIL }}
           GARMIN_PASSWORD: ${{ secrets.GARMIN_PASSWORD }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          SYNC_DATE: ${{ github.event.inputs.date }}
+          SYNC_DATE: ${{ steps.syncdate.outputs.value }}
         run: node build/sync-calories.js
