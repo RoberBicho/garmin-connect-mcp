@@ -140,6 +140,46 @@ export class GarminAuth {
     throw new Error('Max retries exceeded');
   }
 
+  async uploadActivity(fileBytes: Uint8Array, filename: string): Promise<unknown> {
+    await this.ensureAuthenticated();
+
+    const url = `${GARMIN_CONNECT_API}/upload-service/upload/.fit`;
+
+    for (let attempt = 0; attempt <= MAX_REQUEST_RETRIES; attempt++) {
+      try {
+        const form = new FormData();
+        form.append('file', new Blob([Buffer.from(fileBytes)]), filename);
+
+        const response = await axios.post(url, form, {
+          headers: {
+            Authorization: `Bearer ${this.oauth2Token!.access_token}`,
+            'User-Agent': USER_AGENT_MOBILE,
+          },
+        });
+        return response.data;
+      } catch (error: unknown) {
+        if (!axios.isAxiosError(error)) throw error;
+
+        const status = error.response?.status;
+
+        if (status === 401 && attempt === 0) {
+          await this.refreshOrRelogin();
+          continue;
+        }
+
+        if ((status === 429 || (status && status >= 500)) && attempt < MAX_REQUEST_RETRIES) {
+          const delay = Math.pow(2, attempt) * 1000;
+          await new Promise((resolve) => setTimeout(resolve, delay));
+          continue;
+        }
+
+        throw error;
+      }
+    }
+
+    throw new Error('Max retries exceeded');
+  }
+
   private async ensureAuthenticated(): Promise<void> {
     if (this.isAuthenticated && this.oauth2Token && !this.isOAuth2Expired() && this.profile) return;
 

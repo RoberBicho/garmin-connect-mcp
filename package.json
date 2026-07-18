@@ -28,6 +28,7 @@
   ],
   "license": "MIT",
   "dependencies": {
+    "@garmin/fitsdk": "^21.208.0",
     "@modelcontextprotocol/sdk": "^1.12.1",
     "axios": "^1.7.9",
     "axios-cookiejar-support": "^5.0.5",

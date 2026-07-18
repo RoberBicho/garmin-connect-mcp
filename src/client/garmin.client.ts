@@ -685,6 +685,10 @@ export class GarminClient {
     });
   }
 
+  async uploadActivity(fileBytes: Uint8Array, filename = 'activity.fit'): Promise<unknown> {
+    return this.auth.uploadActivity(fileBytes, filename);
+  }
+
   async deleteActivity(activityId: number): Promise<unknown> {
     return this.request(`${ACTIVITY_ENDPOINT}/${activityId}`, {
       method: 'DELETE',
