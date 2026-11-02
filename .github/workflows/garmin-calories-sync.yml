@@ -1,9 +1,8 @@
 name: Garmin Calories Sync
 
 on:
-  schedule:
-    - cron: '0 22 * * *'   # 23:00 hora española (UTC+1 invierno) — dato del día en curso
-    - cron: '0 6 * * *'    # 08:00 hora española (UTC+2 verano) — cierre del día anterior
+  # Los horarios ya no viven aquí: desde 2026-11-02 el sync programado corre en el
+  # servidor personal (/docker/garmin-sync, cron del host). Esto queda para lanzarlo a mano.
   workflow_dispatch:
     inputs:
       date:

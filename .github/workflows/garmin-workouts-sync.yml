@@ -1,6 +1,8 @@
 name: Garmin Workouts Sync
 
 on:
+  # Los horarios ya no viven aquí: desde 2026-11-02 el sync programado corre en el
+  # servidor personal (/docker/garmin-sync, cron del host). Esto queda para lanzarlo a mano.
   repository_dispatch:
     types: [sync-workouts]
   workflow_dispatch:
@@ -10,8 +12,6 @@ on:
         required: false
         type: boolean
         default: false
-  schedule:
-    - cron: '30 * * * *'   # red de seguridad: cada hora procesa pendientes
 
 jobs:
   sync:
