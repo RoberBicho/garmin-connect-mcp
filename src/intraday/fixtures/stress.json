@@ -1,0 +1,103 @@
+{
+  "calendarDate": "2026-11-29",
+  "stressValueDescriptorsDTOList": [
+    {
+      "index": 0,
+      "key": "timestamp"
+    },
+    {
+      "index": 1,
+      "key": "stressLevel"
+    }
+  ],
+  "stressValuesArray": [
+    [
+      1795906800000,
+      19
+    ],
+    [
+      1795906980000,
+      17
+    ],
+    [
+      1795907160000,
+      12
+    ],
+    [
+      1795932720000,
+      -1
+    ],
+    [
+      1795932900000,
+      -1
+    ],
+    [
+      1795907340000,
+      16
+    ],
+    [
+      1795907520000,
+      17
+    ],
+    [
+      1795907700000,
+      17
+    ]
+  ],
+  "bodyBatteryValueDescriptorsDTOList": [
+    {
+      "bodyBatteryValueDescriptorIndex": 0,
+      "bodyBatteryValueDescriptorKey": "timestamp"
+    },
+    {
+      "bodyBatteryValueDescriptorIndex": 1,
+      "bodyBatteryValueDescriptorKey": "bodyBatteryStatus"
+    },
+    {
+      "bodyBatteryValueDescriptorIndex": 2,
+      "bodyBatteryValueDescriptorKey": "bodyBatteryLevel"
+    },
+    {
+      "bodyBatteryValueDescriptorIndex": 3,
+      "bodyBatteryValueDescriptorKey": "bodyBatteryVersion"
+    }
+  ],
+  "bodyBatteryValuesArray": [
+    [
+      1795906800000,
+      "MEASURED",
+      22,
+      2
+    ],
+    [
+      1795906980000,
+      "MEASURED",
+      22,
+      2
+    ],
+    [
+      1795907160000,
+      "MEASURED",
+      22,
+      2
+    ],
+    [
+      1795907340000,
+      "MEASURED",
+      23,
+      2
+    ],
+    [
+      1795907520000,
+      "MEASURED",
+      23,
+      2
+    ],
+    [
+      1795907700000,
+      "MEASURED",
+      24,
+      2
+    ]
+  ]
+}

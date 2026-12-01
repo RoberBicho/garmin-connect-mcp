@@ -1,0 +1,9 @@
+{
+  "dailySleepDTO": {
+    "calendarDate": "2026-11-30",
+    "sleepStartTimestampGMT": 1795990680000,
+    "sleepEndTimestampGMT": 1796022360000,
+    "sleepStartTimestampLocal": 1795994280000,
+    "sleepEndTimestampLocal": 1796025960000
+  }
+}
