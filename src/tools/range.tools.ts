@@ -37,7 +37,7 @@ export function registerRangeTools(server: McpServer, client: GarminClient): voi
     'get_stress_range',
     {
       description:
-        'Get daily stress data over a date range (day-by-day). Returns array of {date, data} records',
+        'Get daily stress data over a date range (day-by-day). Returns array of {date, data} records. Stress scale 1-100: 1-25 rest, 26-50 low, 51-75 medium, 76-100 high. Negative time-series values are not stress: -1 off wrist/not enough data, -2 too much motion (activity), -3 not enough data, -4 recovering from exercise, -5 unidentified. Exclude negatives when averaging',
       inputSchema: dateRangeParamSchema.shape,
     },
     async ({ startDate, endDate }) => {
@@ -67,7 +67,7 @@ export function registerRangeTools(server: McpServer, client: GarminClient): voi
     'get_respiration_range',
     {
       description:
-        'Get respiration data over a date range (day-by-day). Returns array of {date, data} records',
+        'Get respiration data over a date range (day-by-day), in breaths per minute. Returns array of {date, data} records',
       inputSchema: dateRangeParamSchema.shape,
     },
     async ({ startDate, endDate }) => {

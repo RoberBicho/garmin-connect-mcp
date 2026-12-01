@@ -79,7 +79,7 @@ export function registerHealthTools(server: McpServer, client: GarminClient): vo
     'get_stress',
     {
       description:
-        'Get daily stress levels: overall score, time in rest/low/medium/high stress, and time series. Single date; for ranges use get_stress_range',
+        'Get daily stress levels: overall score, time in rest/low/medium/high stress, and time series (3-minute averages). Stress scale 1-100: 1-25 rest, 26-50 low, 51-75 medium, 76-100 high. Negative time-series values are not stress: -1 off wrist/not enough data, -2 too much motion (activity), -3 not enough data, -4 recovering from exercise, -5 unidentified. Exclude negatives when averaging. Single date; for ranges use get_stress_range',
       inputSchema: dateParamSchema.shape,
     },
     async ({ date }) => {
@@ -94,7 +94,7 @@ export function registerHealthTools(server: McpServer, client: GarminClient): vo
     'get_body_battery',
     {
       description:
-        'Get Body Battery energy levels: charged, drained, highest, lowest. endDate defaults to startDate if omitted',
+        'Get Body Battery energy levels (scale 0-100): charged, drained, highest, lowest. endDate defaults to startDate if omitted',
       inputSchema: dateRangeOptionalEndSchema.shape,
     },
     async ({ startDate, endDate }) => {
@@ -122,7 +122,7 @@ export function registerHealthTools(server: McpServer, client: GarminClient): vo
   server.registerTool(
     'get_respiration',
     {
-      description: 'Get daily respiration rate data throughout the day. Single date; for ranges use get_respiration_range',
+      description: 'Get daily respiration rate data throughout the day, in breaths per minute. Single date; for ranges use get_respiration_range',
       inputSchema: dateParamSchema.shape,
     },
     async ({ date }) => {
@@ -136,7 +136,7 @@ export function registerHealthTools(server: McpServer, client: GarminClient): vo
   server.registerTool(
     'get_spo2',
     {
-      description: 'Get blood oxygen saturation (SpO2) data for a specific date. Single date; for ranges use get_spo2_range',
+      description: 'Get blood oxygen saturation (SpO2, percent) data for a specific date. Readings may come from sleep monitoring, all-day/acclimation mode or on-demand spot checks depending on device settings. Single date; for ranges use get_spo2_range',
       inputSchema: dateParamSchema.shape,
     },
     async ({ date }) => {
@@ -150,7 +150,7 @@ export function registerHealthTools(server: McpServer, client: GarminClient): vo
   server.registerTool(
     'get_intensity_minutes',
     {
-      description: 'Get moderate and vigorous intensity minutes for a date',
+      description: 'Get moderate and vigorous intensity minutes for a date. Moderate = activity at MET 3-6, vigorous = MET above 6',
       inputSchema: dateParamSchema.shape,
     },
     async ({ date }) => {

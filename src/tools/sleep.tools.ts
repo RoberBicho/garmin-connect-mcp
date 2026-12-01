@@ -7,7 +7,7 @@ export function registerSleepTools(server: McpServer, client: GarminClient): voi
     'get_sleep_data',
     {
       description:
-        'Get detailed sleep data for a single night: duration, sleep stages (deep, light, REM, awake), sleep score, bed/wake times. For multiple nights use get_sleep_data_range',
+        'Get detailed sleep data for a single night: duration, sleep stages (deep, light, REM, awake), sleep score, bed/wake times. Sleep score bands: 90-100 excellent, 80-89 good, 60-79 fair, below 60 poor. REM only appears if the device supports REM detection. For multiple nights use get_sleep_data_range',
       inputSchema: dateParamSchema.shape,
     },
     async ({ date }) => {

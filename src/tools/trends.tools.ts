@@ -37,7 +37,7 @@ export function registerTrendTools(server: McpServer, client: GarminClient): voi
     'get_weekly_stress',
     {
       description:
-        'Get weekly aggregated stress data for trend analysis. Defaults to 52 weeks (1 year). Max 52 weeks',
+        'Get weekly aggregated stress data for trend analysis (scale 1-100: 1-25 rest, 26-50 low, 51-75 medium, 76-100 high). Defaults to 52 weeks (1 year). Max 52 weeks',
       inputSchema: weeklyParamSchema.shape,
     },
     async ({ endDate, weeks }) => {
@@ -51,7 +51,7 @@ export function registerTrendTools(server: McpServer, client: GarminClient): voi
   server.registerTool(
     'get_weekly_intensity_minutes',
     {
-      description: 'Get weekly intensity minutes over a date range',
+      description: 'Get weekly intensity minutes over a date range. Moderate = activity at MET 3-6, vigorous = MET above 6',
       inputSchema: dateRangeParamSchema.shape,
     },
     async ({ startDate, endDate }) => {
